@@ -1,0 +1,32 @@
+{
+  "name": "HTT Extensions",
+  "description": "Tiện ích phân biệt sản phẩm thật giả trên sàn thương mại điện tử",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "img/icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.shopee.vn/*",
+        "https://*.lazada.vn/*",
+        "https://*.tiki.vn/*"
+      ],
+      "js": [
+        "scripts/popup.js"
+      ]
+    }
+  ]
+}

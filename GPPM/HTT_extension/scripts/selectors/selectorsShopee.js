@@ -1,0 +1,15 @@
+export const selectorsShopee = {
+        platform: "Shopee",
+        name: "h1.vR6K3w",
+        priceOrigin: "div.ZA5sW5",
+        priceCurrent: "div.IZPeQz.B67UQ0",
+        luotBan: "span.AcmPRb",
+        luotDanhGia: "div.F9RHbS",
+        AvgReview: "div.F9RHbS.dQEiAI.jMXp4d",
+        tenShop: "div.fV3TIn",
+        luotDanhGiaShop: "div.YnZi6x:first-child > span.Cs6w3G",
+        tilephanhoi: "div.YnZi6x:nth-child(2) > span.Cs6w3G",
+        nguoitheodoi: "div.YnZi6x:last-child > span.Cs6w3G",
+        srcAnhReview: "img.HcSdrS.lazyload.rating-media-list__image-wrapper--image",
+        comment: "div.meQyXP",
+};
