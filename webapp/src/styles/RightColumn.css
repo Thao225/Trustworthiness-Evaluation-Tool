@@ -1,0 +1,46 @@
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.suggestion {
+/*  text-align: center;*/
+}
+
+.suggestion p{
+ font-size:12px;
+}
+
+.dispute .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom:0;
+  font-weight:bold;
+}
+
+.analysis {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-charts{
+display: flex;
+}
+
+.analysis-text{
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight:bold;
+}
+
+.analysis-text p#should{
+    color: var(--accent);
+}
+
+.analysis-text p#should-not{
+    color: red;
+}
+

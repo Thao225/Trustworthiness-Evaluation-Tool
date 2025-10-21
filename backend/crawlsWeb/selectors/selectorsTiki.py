@@ -1,0 +1,22 @@
+selectorsTiki = {
+    "platform": "Tiki",
+    "name": "h1.sc-c0f8c612-0.dEurho",
+    "priceOrigin": "div.product-price__original-price del",
+    "priceCurrent": "div.product-price__current-price",
+    "luotBan": "div.sc-1a46a934-3.geGARt",
+    "luotDanhGia": "div.sc-1a46a934-1.dCjKzJ > a",
+    "AvgReview": "div.review-rating__point",
+    "tenShop": "div.sc-71dfba1f-0.kjrAcw > a > span",
+    "luotDanhGiaShop": "div.sub-title",
+    "tilephanhoi": "",
+    "nguoitheodoi": "",
+    "tilevanchuyen": "",
+    "ProductUrl": ".webpimg-container > img.sc-900210d0-0.hFEtiz:first-child",
+    "StarOfShop": "",
+    "years": "",
+    "lable": "",
+    "reviewBlock": ".sc-4b1322bd-5.hcsJQG.review-comment > div:last-child",
+    "reviewContent": "div.review-comment__content",
+    "reviewStars": ".sc-a236768f-0.fFhahK.review-comment__rating > span > img",
+    "reviewImages": ".review-comment__images .review-comment__image"
+}

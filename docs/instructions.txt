@@ -1,0 +1,54 @@
+local server: 5050 (mặc định =5000)
+local web : 5173
+Sửa các thông tin trong file .env
+Hướng dẫn cài
+
+
+Cách 1
+    - Cài môi trường: Trong Terminal/PowerShell/CMD
+        + cd Reliability-Assessment-Tool
+        + Tạo môi trường: python -m venv .venv
+        + Kích hoạt môi trường:
+            Trong win: .venv\Scripts\activate
+            Trong macOs/Linux: source.venv/bin/activate
+    - Cài thư viện cần thiết: Mở thư mục dự án
+        + Cách 1 : pip install flask flask-cors requests openai python-dotenv mysql-connector-python
+        + Cách 2 : pip install -r requirements.txt
+    - Kiểm tra .env : Vào backend/ kiểm tra các biến môi trường
+    -Chạy webapp :
+        cd webapp
+        npm init -y
+        npm install react react-dom axios
+        install react-icons recharts
+        npm install
+        npm run dev
+    -Chạy Backend Flask:
+        + Mở thêm Terminal/cmd mới
+        + chay lệnh : python backend/server.py
+
+
+//////////
+
+
+Cách 2:
+
+    + chạy double click file setup.bat.
+        -> Script sẽ tự: Tạo virtualenv Python, cài pip và npm gói cần thiết, build React app và khởi động Flask
+    + Sau khi script chạy xong:
+        -> Backend Flask chạy tại http://localhost:5000/
+        -> React app đã build sẵn trong webapp/build/ và được Flask serve.
+/////////////////////
+
+
+Khi up lên lại web ( file .gitignore tự bỏ các file package.json, node_modules, .venv, .env không push)
+    + Kiểm tra trạng thái Git: git status
+        -> Nếu package.json, node_modules/, .venv/ vẫn xuất hiện. Cần bỏ theo dõi:
+            git rm --cached webapp/package.json
+            git rm --cached webapp/package-lock.json
+            git rm -r --cached webapp/node_modules
+            git rm -r --cached .venv
+
+    + Kiểm tra lại git status → các file này phải không còn trong staging.
+    -> Push code còn lại
+        git add .
+        git commit -m "Push project code, ignore env and npm modules"
