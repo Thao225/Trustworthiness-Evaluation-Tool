@@ -9,10 +9,10 @@
     "storage"
   ],
   "background": {
-    "service_worker": "scripts/background.js"
+    "service_worker": "background.js"
   },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup/popup.html"
   },
   "icons": {
     "16": "img/icon.png"
@@ -25,8 +25,9 @@
         "https://*.tiki.vn/*"
       ],
       "js": [
-        "scripts/popup.js"
+        "popup/popup.js"
       ]
     }
-  ]
+  ],
+  "options_page": "history/history.html"
 }

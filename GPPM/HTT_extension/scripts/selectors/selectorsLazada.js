@@ -8,4 +8,9 @@ export const selectorsLazada = {
         tenShop: "a.seller-name-v2__detail-name",
         srcAnhReview: "div.pdp-mod-review-main .mod-reviews .item .item-content .item-content-main .item-content-main-imgs .img-wrapper .img-item",
         comment: "div.item-content-main-content-reviews-item",
+        srcAnhReview: "item-content-main-imgs>div>div",
+        reviewItem: ".mod-reviews>div.item",
+        starOfComment: ".container-star review-star>img.star",
+        comment: ".item-content-main-content-reviews-item>span",
+        ProductUrl: ".gallery-preview-panel-v2>img"
 };
