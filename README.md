@@ -75,3 +75,4 @@ extension/
 ├── background.js
 ├── content.js
 └── manifest.json
+```
