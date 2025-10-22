@@ -1,0 +1,95 @@
+
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+.section-header a {
+  color: #00b894;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.section-header a:hover {
+  text-decoration: underline;
+}
+
+/* --- Ảnh + tên sản phẩm --- */
+.product-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.product-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.product-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.5;
+}
+
+.product-name > div{
+    font-size: 13px;
+    font-weight: 400;
+    color: #00b894;
+}
+
+/* --- Thông tin chia 2 cột --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 10px;
+  column-gap: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item strong {
+  color: #000;
+  font-size: 15px;
+}
+
+.info-item span {
+  color: #444;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* --- Responsive nhỏ --- */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .product-img {
+    width: 120px;
+    height: 120px;
+  }
+}

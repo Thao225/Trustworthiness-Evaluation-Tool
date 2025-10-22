@@ -1,0 +1,35 @@
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --muted: #299f93;
+  --accent: #299f93;
+  --radius: 16px;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  margin: 0;
+  color: #333;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+

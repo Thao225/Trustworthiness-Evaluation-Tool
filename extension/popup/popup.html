@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Reliability Assessment Toolr</title>
+    <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+    <h2 class="header-title"> Reliability Assessment Tool </h2>
+
+    <div id="button-row">
+        <button id="analyzeBtn">Phân tích</button>
+        <button id="historyBtn">Lịch sử</button>
+    </div>
+
+    <!--Kết quả hiển thị -->
+    <div id="result" class="result-box">
+        <div class="placeholder">
+            <p class="decs">Nhấn “Phân tích” để bắt đầu phân tích sản phẩm.</p>
+        </div>
+        <!-- Thanh đánh giá độ tin cậy -->
+        <div class="trust-score-container">
+            <label>Độ tin cậy</label>
+            <div class="trust-bar-bg">
+                <div class="trust-bar" id="trustBar"></div>
+                <span class="trust-value" id="trustValue">0/100</span>
+            </div>
+        </div>
+
+    </div>
+    <button id="webBtn">Web</button>
+    <footer class="footer">
+        © 2025 HTT
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

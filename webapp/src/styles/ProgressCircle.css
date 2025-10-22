@@ -1,0 +1,20 @@
+.chart {
+  display: inline-block;
+  position: relative;
+}
+
+.chart .circle-bg {
+  stroke: var(--bg); /* nền vòng tròn */
+}
+
+.chart .circle-progress {
+  stroke: var(--accent); /* màu tiến độ */
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease; /* animation khi thay đổi % */
+}
+
+.chart .circle-text {
+  font-size: 8px;
+  fill: var(--accent);
+  font-weight: bold;
+}

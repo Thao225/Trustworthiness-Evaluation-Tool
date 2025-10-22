@@ -1,0 +1,49 @@
+.history-page {
+  display: flex;
+  flex-direction: column;
+  height: 80%;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.history-item img {
+  width: 20%;      /* chiếm 20% chiều rộng card */
+  height: auto;    /* chiều cao tự điều chỉnh */
+  object-fit: contain; /* giữ toàn bộ ảnh, không cắt */
+}
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* khoảng cách giữa các history-item */
+  overflow-y: auto; /* scroll nếu nhiều item */
+  max-height: 400px; /* giới hạn chiều cao khung history */
+  padding-right: 8px; /* tránh tràn scrollbar */
+}
+
+.history-item {
+  display: flex;
+  gap: 12px; /* khoảng cách giữa ảnh và phần info */
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--card);
+  align-items: center;
+}
+
+h2{
+   margin-block-start: 0em;
+}
+
+.clear-btn{
+background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+}

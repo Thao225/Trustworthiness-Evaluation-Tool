@@ -1,0 +1,22 @@
+selectorsTiktok = {
+    "platform": "TiktokShop",
+    "name": "h1",
+    "priceOrigin": "div[class*='original-'] span",
+    "priceCurrent": "div.price-w1xvrw span:first-child",
+    "luotBan": "div.info__sold-ZdTfzQ",
+    "luotDanhGia": "span.infoRatingCount-lKBiTI",
+    "AvgReview": "span.infoRatingScore-jSs6kd",
+    "tenShop": "div.seller-c27aRQ a",
+    "luotDanhGiaShop": "",
+    "tilephanhoi": "div.sellerInfoGroup-ybncfP div.group-fRVnAq:first-child>div.tux-web-canary.data-KdOtZv.H4-Semibold",
+    "nguoitheodoi": "",
+    "tilevanchuyen": "div.sellerInfoGroup-ybncfP div.group-fRVnAq:last-child>div.tux-web-canary.data-KdOtZv.H4-Semibold",
+    "ProductUrl": "div.item-ACAGi1>img",
+    "StarOfShop": "",
+    "years": "",
+    "lable": "",
+    "reviewBlock": "div.review-dpC7Ta",
+    "reviewContent": "div.review-item-S_JAON",
+    "reviewStars": "div.review-info__rate-YqZxnL div.rating--on-COWbLl",
+    "reviewImages": "img.review-img-T4zLfz"
+}
