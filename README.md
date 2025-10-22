@@ -51,6 +51,7 @@
 ---
 
 ## 📂 Cấu trúc thư mục
+```bash
 extension/
 │
 ├── history
