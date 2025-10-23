@@ -31,7 +31,7 @@ function displayProduct(data) {
                 <span class="trust-value" id="trustValue">0/100</span>
             </div>
             <p id="recommendation"></p>
-            <p>Lý do: ${content}</p>
+            <p>Khuyến nghị: ${content}</p>
         </div>
     `;
 
@@ -91,9 +91,7 @@ try {
         if (!aiRes.ok) throw new Error("AI API lỗi: " + aiRes.status);
 
         const aiResult = await aiRes.json();
-        const fullData = { ...crawlData,
-                            trust_score: aiResult.trust_score,
-                            content: aiResult.content};
+       const fullData = { ...crawlData, ...aiResult };
 
         //  Gửi dữ liệu sang /save_data ---
         try {

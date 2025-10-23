@@ -12,8 +12,6 @@ def save_data():
     data = request.get_json()
     if not data:
         return jsonify({"status": "error", "message": "Không nhận được dữ liệu"}), 400
-
-    print("Dữ liệu nhận được:", data)
     return jsonify({
         "status": "success",
         "message": "Đã nhận dữ liệu thành công",

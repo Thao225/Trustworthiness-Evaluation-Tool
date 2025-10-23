@@ -1,15 +1,14 @@
-#File này để lưu dữ liệu từ AI lên database
 import mysql.connector
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import os
 
-load_dotenv()
+# load_dotenv()
 
 def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="???",
+        password="25052005Thao@",
         database="productdb"
     )
 
@@ -20,11 +19,8 @@ def save_data(result):
     try:
         data_pro=result.get("data",{})
         ai_result=result.get("ai_result",{})
-
-        # Ép ProductUrl luôn thành string
         product_url_value = data_pro.get("ProductUrl")
         if isinstance(product_url_value, list):
-            # Nếu là list
             if len(product_url_value) == 1:
                 product_url_value = product_url_value[0]  # chỉ lấy link duy nhất
             else:

@@ -1,10 +1,10 @@
 
 import json
 import os
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import google.generativeai as genai
 
-load_dotenv()
+# load_dotenv()
 
 def analyze_product(data):
 
@@ -107,7 +107,7 @@ Format JSON trả về:
 
 """
 
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = "AIzaSyC9JM6Fw5c_Qu8Xw7fMwARaK9Txri9-Snk"
     genai.configure(api_key=api_key)
 
     model = genai.GenerativeModel("gemini-2.5-flash")

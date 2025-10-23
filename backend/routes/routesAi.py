@@ -14,7 +14,5 @@ def analyze():
     result = analyze_product(data)
 
     r = {"data": data, "ai_result": result}
-
-    print(f"Analyze: {r}\nKẾT THÚC")
     save_data(r)
-    return jsonify(r)
+    return jsonify(result)

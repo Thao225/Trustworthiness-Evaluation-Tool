@@ -58,7 +58,7 @@ CREATE TABLE `product` (
   `Sold` int DEFAULT NULL,
   `ProductRating` double DEFAULT NULL,
   `NumberOfReviews` int DEFAULT NULL,
-  `url` varchar(200) DEFAULT NULL,
+  `url` TEXT DEFAULT NULL,
   PRIMARY KEY (`ProductID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
