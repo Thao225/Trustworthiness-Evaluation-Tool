@@ -3,14 +3,16 @@
 ## Giới thiệu công cụ SensePro
 
 Công dụng: Công cụ hỗ trợ người mua hàng đánh giá độ tin cậy sản phẩm trên các sàn thương mại điện tử.
+
 Bối cảnh : Thời đại chuyển đổi số, công nghệ phát triển, hàng loạt những hoạt động của con người được thực hiện trực tuyến, đặc biệt có trao đổi hàng hóa hay nói cách khác là thương mại điện tử. Tuy nhiên, người tiêu dùng lại gặp khó khăn trong việc phân biệt hàng thật, hàng giả trên sàn thương mại. Trên các nền tảng mua sắm, nhiều sản phẩm bị làm giả hoặc quảng cáo sai sự thật. Người tiêu dùng thường chỉ dựa vào hình ảnh và đánh giá ảo. 
+
 ***SensePro được phát triển nhằm hỗ trợ người tiêu dùng nhận diện và đánh giá độ tin cậy của sản phẩm, giúp quá trình mua sắm trở nên an toàn và minh bạch hơn.***
 
 ---
 
 ## Giải pháp
 
-### Giải pháp 1: Đánh giá dựa vào liên kết sản phẩm
+### Giải pháp 1: 
 Người dùng cung cấp liên kết sản phẩm (url) cho hệ thống. Hệ thống sẽ tiếp nhận liên kết của sản phẩm và tiến hành phân tích sản phẩm. Sau đó, người dùng sẽ nhận được những thông tin về sản phẩm và đặc biệt là độ tin cậy của sản phẩm cùng với những khuyến nghị bổ ích.
 
 ### Giải pháp 2: Chrome Extension 
@@ -60,12 +62,124 @@ extension/
 
 ---
 
-##Hướng dẫn cài đặt
+## Hướng dẫn cài đặt
+### Cài đặt chung
+####  1. Tải dự án về máy
+```bash
+git clone <url>
+```
+#### 2. Cài đặt mô trường (Trong Terminal/PowerShell/CMD)
+  + Cài đặt môi trường
+  ```bash
+  cd Reliability-Assessment-Tool
+  ```
+  ```
+  python -m venv .venv
+  ```
+  + Kích hoạt môi trường:
+    Trong win:
+    ```
+    .venv\Scripts\activate
+    ```
+    Trong macOs/Linux:
+    ```
+    source.venv/bin/activate
+    ```
+#### 3. Cài đặt thư viện
+  + Cách 1 :
+    ```
+    pip install flask flask-cors requests openai python-dotenv mysql-connector-python playwright google-generativeai
+    ```
+  + Cách 2 :
+    ```
+    pip install -r requirements.txt
+    ```
+    
+### Đối với Website
+  + Font-end (React):
+    1. Di chuyển thư mục
+       ```
+       cd webapp
+       ```
+    2. Cài đặt thư viện cần thiết
+       ```
+        npm init -y
+        npm install react react-dom axios react-router-dom
+        npm install react-icons recharts
+        npm install
+       ```
+     3. Chạy Website
+        ```
+        npm run dev
+        ```
+        **Nếu gặp lỗi khi chạy npm run dev, hãy kiểm tra file package.json:**
+    ```
+      Mở file package.json và đảm bảo có đoạn:
+      
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+      }
+    ```
+
+      **Nếu chưa có, hãy thêm vào rồi chạy lệnh sau để cài Vite plugin:**
+    ```
+    npm install @vitejs/plugin-react --save-dev
+    ```
+
+      **Sau đó chạy lại:**
+    ```
+    npm run dev
+    ```
+
+    **Mở trình duyệt và truy cập địa chỉ:**
+    ```
+    http://localhost:5173
+    ```
+
+  + Back-end
+    ```
+    python backend\server.py
+    ```
+    
+### Đối với Extension
+#### 1. Mở Chrome
+Truy cập chrome://extensions/
+Bật Developer mode
+
+#### 2. Tải extension lên
+
+Chọn Load unpacked -> Chọn thư mục extension/ trong dự án.
+
+#### 3. Kiểm tra popup
+
+Click biểu tượng extension → Thử bấm “Phân tích sản phẩm”.
 
 ---
 
-## Mô hình phần mềm
+## 🚀 Luồng Hoạt Động Website
 
+### 1️⃣ Trang chủ
+
+- Người dùng mở giao diện web (ReactJS).
+- Tại ô nhập liệu, người dùng dán URL sản phẩm.
+- Khi nhấn Phân tích, gọi hàm crawlAndAnalyze(url) từ crawlApi.js gửi một request POST đến endpoint: http://localhost:5000/api/crawl/analyze
+- Route /api/crawl/analyze nhận yêu cầu POST. Gọi hàm crawl_and_process(url) xử lý dữ liệu:
+	+ Crawl dữ liệu sản phẩm
+	+ Dữ liệu sau khi crawl Gửi sang AI để phân tích
+- crawlAndAnalyze() nhận JSON trả về. Khi nhận phản hồi thành công:
+	+ Giao diện hiển thị kết quả AI và thông tin sản phẩm trong giao diện React
+	+ Đồng thời lưu dữ liệu vào Local Storage.
+- Nếu có lỗi: Hiển thị thông báo “Phân tích thất bại”.
+- Nếu người dùng nhấn “Hủy” giữa chừng, AbortController sẽ dừng request.
+
+### 2️⃣ Trang lịch sử
+- Nhấn nút "Lịch sử" sẽ mở giao diện trang lịch sử
+- Khi mở trang này : Gọi getHistory() từ utils/localStorage.js để lấy danh sách các lần phân tích trước đó.
+- Sau đó giao diện sẽ hiện thị thông tin của các sản phẩm từng phân tích.
+- Có thể thêm nút Xóa lịch sử nếu muốn dọn dữ liệu.
 ---
 
 ## 🚀 Luồng Hoạt Động Extension
@@ -92,7 +206,7 @@ extension/
 
 - Kết quả phân tích được:
   - **Hiển thị ngay trên giao diện** `popup.html`.  
-  - **Lưu lại** trong **database (server)** và **Chrome Local Storage**.
+  - **Lưu lại** trong **database** và **Chrome Local Storage**.
 
 ---
 
