@@ -7,7 +7,7 @@ export default function RightColumn() {
   const { currentProduct } = useProductsContext();
 
   if (!currentProduct || !currentProduct.aiResult) {
-    return null; // Không hiển thị nếu không có AI
+    return null;
   }
 
   const { aiResult } = currentProduct;
@@ -27,15 +27,12 @@ export default function RightColumn() {
           </div>
           <div className="analysis-text">
             <p>Tổng điểm: {trustScore}/100</p>
-            <p>{notRecommended}% Không nên mua</p>
           </div>
         </div>
       </div>
-
       <div className="card suggestion">
         <strong>Đề nghị</strong>
-        <p>{trustScore >= 70 ? "Nên mua" : "Cân nhắc trước khi mua"}</p>
-        <p><strong>Lý do:</strong> {content}</p>
+        <p> {content}</p>
       </div>
     </aside>
   );

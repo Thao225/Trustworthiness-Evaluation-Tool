@@ -1,14 +1,15 @@
 // Lưu lịch sử
 export function saveHistory(data) {
+    console.log(data)
     chrome.storage.local.get(["history"], (result) => {
         const history = result.history || [];
         const currentdate = new Date();
         const newItem = {
             platform: data.platform,
             name: data.name,
-            price: data.priceCurrent,
+            priceCurrent: data.priceCurrent,
             url: data.url,
-            shopName: data.tenShop,
+            tenShop: data.tenShop,
             createdAt: new Date().toISOString(),
             trust_score: data.trust_score,
             content: data.content
@@ -18,7 +19,7 @@ export function saveHistory(data) {
     });
 }
 
-// Lấy theo URL (Promise)
+// Lấy theo URL
 export function getHistoryByUrl(url) {
     return new Promise((resolve) => {
         chrome.storage.local.get(["history"], (result) => {
@@ -29,3 +30,22 @@ export function getHistoryByUrl(url) {
     });
 }
 
+//Xoá tất cả
+export async function clearHistory(){
+    chrome.storage.local.clear();
+}
+
+//Xoá 1 item
+export function deleteItem(index) {
+    chrome.storage.local.get("history", function(result) {
+        var history = result.history || [];
+
+        var newHistory = [];
+        for (var i = 0; i < history.length; i++) {
+            if (i !== index) {
+                newHistory.push(history[i]);
+            }
+        }
+        chrome.storage.local.set({ "history": newHistory })
+    });
+}

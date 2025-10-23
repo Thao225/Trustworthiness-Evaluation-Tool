@@ -23,7 +23,7 @@
   text-decoration: underline;
 }
 
-/* --- Ảnh + tên sản phẩm --- */
+
 .product-top {
   display: flex;
   align-items: center;
@@ -53,7 +53,7 @@
     color: #00b894;
 }
 
-/* --- Thông tin chia 2 cột --- */
+
 .info-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -79,7 +79,7 @@
   margin-top: 2px;
 }
 
-/* --- Responsive nhỏ --- */
+
 @media (max-width: 768px) {
   .info-grid {
     grid-template-columns: 1fr;

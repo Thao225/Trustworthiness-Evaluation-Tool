@@ -4,13 +4,13 @@
 }
 
 .chart .circle-bg {
-  stroke: var(--bg); /* nền vòng tròn */
+  stroke: var(--bg);
 }
 
 .chart .circle-progress {
-  stroke: var(--accent); /* màu tiến độ */
+  stroke: var(--accent);
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.5s ease; /* animation khi thay đổi % */
+  transition: stroke-dashoffset 0.5s ease;
 }
 
 .chart .circle-text {

@@ -15,9 +15,9 @@ selectorsTiki = {
     "StarOfShop": "",
     "years": "",
     "lable": "",
-    "reviewBlock": "div[class*='review-comment']",
+    "reviewBlock": "div.sc-4b1322bd-5.hcsJQG.review-comment",
+    "reviewStars": "div.review-comment__rating img",
     "reviewContent": "div.review-comment__content",
-    "reviewStars": "div.review-comment__rating img[alt='star-icon']",
-    "reviewImages": "div.review-comment__images img"
+    "reviewImages": "div.review-comment__images div.review-comment__image",
 
 }

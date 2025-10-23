@@ -1,10 +1,8 @@
-// ProductsContext.jsx
+
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-// Khóa lưu trữ lịch sử crawl
 const STORAGE_KEY = "crawl_history";
 
-// ===================== Quản lý LocalStorage =====================
 export function getHistory() {
   const data = localStorage.getItem(STORAGE_KEY);
   return data ? JSON.parse(data) : [];
@@ -20,12 +18,11 @@ export function clearHistory() {
   localStorage.removeItem(STORAGE_KEY);
 }
 
-// ===================== Context sản phẩm =====================
 const ProductsContext = createContext();
 
 export function ProductsProvider({ children }) {
   const [history, setHistory] = useState([]);
-  const [currentProduct, setCurrentProduct] = useState(null); // sản phẩm hiện tại
+  const [currentProduct, setCurrentProduct] = useState(null);
 
   useEffect(() => {
     setHistory(getHistory());

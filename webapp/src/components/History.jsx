@@ -21,7 +21,7 @@ export default function History() {
             <p>
               {item.AvgReview || "?"}/5 • {item.luotDanhGia || 0} đánh giá
             </p>
-            <p>Trust Score: {trustScore}/100</p>
+            <p>Độ tin cậy: {trustScore}/100</p>
             <small>{item.tenShop || "Không có tên shop"}</small>
           </div>
         </div>

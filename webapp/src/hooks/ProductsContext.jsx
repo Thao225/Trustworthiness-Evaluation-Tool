@@ -10,8 +10,6 @@ export function ProductsProvider({ children }) {
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("crawl_history")) || [];
     setHistory(stored);
-    // Không set currentProduct từ lịch sử khi load trang
-    // currentProduct sẽ chỉ được set khi người dùng nhập URL
   }, []);
 
   const addToHistory = (product, aiResult) => {

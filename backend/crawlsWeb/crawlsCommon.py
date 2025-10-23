@@ -9,33 +9,6 @@ def get_text(page, selector):
     except:
         return None
 
-
-def get_all_text(page, selector):
-    texts = []
-    if not selector:
-        return texts
-    try:
-        for e in page.query_selector_all(selector):
-            txt = e.inner_text().strip()
-            if txt:
-                texts.append(txt)
-    except:
-        pass
-    return texts
-
-
-def get_image(page, selector):
-    if not selector:
-        return None
-    try:
-        el = page.query_selector(selector)
-        if el:
-            return el.get_attribute("src") or el.get_attribute("data-src")
-    except:
-        return None
-    return None
-
-
 def get_number(text):
     if not text:
         return None
@@ -58,8 +31,6 @@ def get_price(text):
     except:
         return None
 
-
-
 def parse_sold(text):
     if not text:
         return None
@@ -69,78 +40,33 @@ def parse_sold(text):
             return get_number(text)
         number = float(match.group(1).replace(",", ""))
         suffix = match.group(2).upper()
-        if suffix == "K":
-            number *= 1000
-        elif suffix == "M":
-            number *= 1000000
-        elif suffix == "B":
-            number *= 1000000000
+        if suffix == "K": number *= 1000
+        elif suffix == "M": number *= 1000000
+        elif suffix == "B": number *= 1000000000
         return int(round(number))
     except:
         return None
 
-
-# ✅ HÀM LẤY REVIEW KHÔNG BAO GIỜ TIMEOUT
-def extract_reviews(page, selectors, scroll_times=5):
-    """
-    Lấy review từ trang web (TikTok, Tiki,...)
-    page: Playwright page object
-    selectors: dict chứa selector của từng phần (reviewBlock, reviewContent, reviewStars, reviewImages)
-    scroll_times: số lần scroll để load review
-    """
-    reviews = []
-
-    # Scroll để load review (nếu lazy load)
-    for _ in range(scroll_times):
-        page.evaluate("window.scrollBy(0, document.body.scrollHeight)")
-        page.wait_for_timeout(2000)
-
-    # Lấy tất cả block review
-    review_blocks = page.query_selector_all(selectors.get("reviewBlock", ""))
-    print(f"🔍 Tìm thấy {len(review_blocks)} review")
-
-    for block in review_blocks:
-        review = {}
-
-        # Star
-        review["star"] = None
-        try:
-            star_selector = selectors.get("reviewStars")
-            if star_selector:
-                stars = block.query_selector_all(star_selector)
-                review["star"] = len(stars) if stars else None
-        except:
-            pass
-
-        # Comment
-        review["comment"] = None
-        try:
-            content_selector = selectors.get("reviewContent")
-            if content_selector:
-                content_el = block.query_selector(content_selector)
-                review["comment"] = content_el.inner_text().strip() if content_el else None
-        except:
-            pass
-
-        # Images
-        review["images"] = []
-        try:
-            img_selector = selectors.get("reviewImages")
-            if img_selector:
-                imgs = block.query_selector_all(img_selector)
-                for img in imgs:
-                    src = img.get_attribute("src") or img.get_attribute("data-src")
-                    if src:
-                        review["images"].append(src)
-        except:
-            pass
-
-        reviews.append(review)
-
-    return reviews
+def get_image(page, selector):
+    if not selector:
+        return None
+    try:
+        el = page.query_selector(selector)
+        if not el:
+            return None
+        src = el.get_attribute("src") or el.get_attribute("data-src")
+        if src:
+            return src
+        style = el.get_attribute("style")
+        if style and "url(" in style:
+            start = style.find('url("') + len('url("')
+            end = style.find('")', start)
+            return style[start:end]
+    except Exception as e:
+        print("Lỗi khi lấy ảnh:", e)
+    return None
 
 def sanitize_for_ai(data):
-    """Chuyển các giá trị rỗng/None giữ nguyên None (không thành 0)"""
     if isinstance(data, dict):
         return {k: sanitize_for_ai(v) for k, v in data.items()}
     elif isinstance(data, list):
@@ -149,4 +75,88 @@ def sanitize_for_ai(data):
         return None
     else:
         return data
+
+def get_label(page, selector):
+    if not selector:
+        return None
+    try:
+        el = page.query_selector(selector)
+        if el:
+            return "Mall"
+    except Exception as e:
+        print("Lỗi khi kiểm tra label:", e)
+    return None
+
+def get_reviews(page, selReviewItem, selStar, selComment=None, selImage=None):
+    if not selReviewItem or not selStar:
+        return []
+
+    try:
+        review_blocks = page.query_selector_all(selReviewItem)
+    except Exception as e:
+        print("Lỗi khi lấy review block:", e)
+        return []
+
+    if not review_blocks:
+        print("Không tìm thấy review block")
+        return []
+
+    reviews = []
+
+    for i, block in enumerate(review_blocks):
+        review = {"stars": 0, "comment": None, "img": None}
+
+        try:
+            stars = block.query_selector_all(selStar)
+            review["stars"] = len(stars)
+        except Exception as e:
+            print(f" Lỗi khi lấy star ở review {i+1}: {e}")
+
+        if selComment:
+            try:
+                comment_el = block.query_selector(selComment)
+                if comment_el:
+                    text = comment_el.inner_text().strip()
+                    if text:
+                        review["comment"] = text
+            except Exception as e:
+                print(f" Lỗi khi lấy comment ở review {i+1}: {e}")
+
+        if selImage:
+            try:
+                img_els = block.query_selector_all(selImage)
+                for e in img_els:
+                    style = e.get_attribute("style") or ""
+                    if "url(" in style:
+                        start = style.find('url("') + 5
+                        end = style.find('")', start)
+                        review["img"] = style[start:end]
+                        break
+                    else:
+                        src = e.get_attribute("src") or e.get_attribute("data-src")
+                        if src:
+                            review["img"] = src.strip()
+                            break
+            except Exception as e:
+                print(f"⚠️ Lỗi khi lấy ảnh ở review {i+1}: {e}")
+
+        if review["stars"] > 0 or review["comment"] or review["img"]:
+            reviews.append(review)
+
+    return reviews
+
+
+def extract_reviews(page, selectors):
+
+    print(" Đang lấy các review đang hiển thị...")
+
+    selReviewItem = selectors.get("reviewBlock")
+    selStar = selectors.get("reviewStars")
+    selComment = selectors.get("reviewContent")
+    selImage = selectors.get("reviewImages")
+
+    reviews = get_reviews(page, selReviewItem, selStar, selComment, selImage)
+    print(f"Đã lấy được {len(reviews)} review(s) hiện có trên trang.")
+
+    return reviews
 

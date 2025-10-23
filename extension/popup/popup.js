@@ -13,7 +13,7 @@ function displayProduct(data) {
     const resultBox = document.getElementById("result");
     if (!resultBox) return;
     const trustScore = data.trust_score || 0;
-    const content = ai.content || "Chưa có phân tích.";
+    const content = data.content || "Chưa có phân tích.";
 
     resultBox.innerHTML = `
         <div class="item">
@@ -60,7 +60,6 @@ export async function analyzeProduct() {
     const existing = await getHistoryByUrl(url);
     if (existing) {
         displayProduct(existing);
-        alert("Đã lấy dữ liệu từ lịch sử!");
         return existing;
     }
 
@@ -75,12 +74,13 @@ export async function analyzeProduct() {
         world: "MAIN"
     });
 
+    console.log("Dữ liệu cào được:", raw_data);
+
     const crawlData = { ...raw_data, url };
 
-    if (!crawlData || !crawlData.name) return alert("Link không phải sản phẩm.");
-    console.log("Sending to AI API:", crawlData);
-
-    try {
+//    if (!crawlData || !crawlData.name) return alert("Link không phải sản phẩm.");
+//    console.log("Sending to AI API:", crawlData);
+try {
         // Gửi dữ liệu lên AI
         const aiRes = await fetch("http://127.0.0.1:5000/api/analyze", {
             method: "POST",
@@ -92,10 +92,10 @@ export async function analyzeProduct() {
 
         const aiResult = await aiRes.json();
         const fullData = { ...crawlData,
-                            trust_score: aiResult.trust_score,  // thêm trường tổng quát
+                            trust_score: aiResult.trust_score,
                             content: aiResult.content};
 
-        // --- Gửi dữ liệu sang /save_data ---
+        //  Gửi dữ liệu sang /save_data ---
         try {
             const saveRes = await fetch("http://127.0.0.1:5000/api/extension/save_data", {
                 method: "POST",
@@ -120,8 +120,7 @@ export async function analyzeProduct() {
     }
 }
 
-
-// DOM events
+// bắt sự kiện
 document.addEventListener("DOMContentLoaded", () => {
     const analyzeBtn = document.getElementById("analyzeBtn");
     const historyBtn = document.getElementById("historyBtn");

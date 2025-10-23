@@ -3,14 +3,16 @@ local web : 5173
 Sửa các thông tin trong file .env
 Hướng dẫn cài
 
-
 Cách 1
     - Cài môi trường: Trong Terminal/PowerShell/CMD
         + cd Reliability-Assessment-Tool
-        + Tạo môi trường: python -m venv .venv
+        + Tạo môi trường:
+            python -m venv .venv
         + Kích hoạt môi trường:
-            Trong win: .venv\Scripts\activate
-            Trong macOs/Linux: source.venv/bin/activate
+            Trong win:
+                .venv\Scripts\activate
+            Trong macOs/Linux:
+                source.venv/bin/activate
     - Cài thư viện cần thiết: Mở thư mục dự án
         + Cách 1 :
                 pip install flask flask-cors requests openai python-dotenv mysql-connector-python playwright google-generativeai
@@ -36,7 +38,8 @@ Cách 1
          npm run dev
     -Chạy Backend Flask:
         + Mở thêm Terminal/cmd mới
-        + chay lệnh : python backend/server.py
+        + chay lệnh :
+            python backend/server.py
 
 
 //////////

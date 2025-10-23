@@ -15,7 +15,7 @@ const Home = () => {
       <div className="grid">
         <LeftColumn />
         <MiddleColumn />
-        <RightColumn /> {/* Hiển thị tiến độ AI */}
+        <RightColumn />
       </div>
     </div>
   );

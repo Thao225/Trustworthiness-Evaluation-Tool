@@ -7,7 +7,6 @@ from routes.routesAi import routesAi
 app = Flask(__name__)
 CORS(app)
 
-# Register blueprints
 app.register_blueprint(extension_bp, url_prefix="/api/extension")
 app.register_blueprint(crawl_bp, url_prefix="/api/crawl")
 app.register_blueprint(routesAi, url_prefix="/api")

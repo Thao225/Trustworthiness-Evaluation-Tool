@@ -13,14 +13,6 @@ export default function LeftColumn() {
         </div>
       </div>
 
-{/*       <div className="card small-card"> */}
-{/*         <div> */}
-{/*           <p></p> */}
-{/*           <h4></h4> */}
-{/*           <span></span> */}
-{/*         </div> */}
-{/*       </div> */}
-
     </aside>
   );
 }

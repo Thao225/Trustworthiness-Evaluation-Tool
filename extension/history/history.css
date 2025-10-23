@@ -173,16 +173,6 @@ input {
   font-size: 14px;
   user-select: none;
 }
-.open-link {
-    background: none;
-    border: none;
-    color: #1a73e8; /* xanh kiểu link */
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    font-size: inherit;
-}
-
 .open-link:hover {
     color: #0c47a1; /* xanh đậm hơn khi hover */
 }

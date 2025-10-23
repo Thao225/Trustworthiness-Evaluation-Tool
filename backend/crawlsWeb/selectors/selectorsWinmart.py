@@ -1,0 +1,23 @@
+selectorsWinmart = {
+    "platform": "Winmart",
+    "name": "h1.product-detailsstyle__ProductTitle-sc-127s7qc-8 gWYkcq > a",
+    "priceOrigin": "",
+    "priceCurrent": "div.product-detailsstyle__ProductPrice-sc-127s7qc-22 fMAYId  fs-15",
+    "luotBan": "div.sc-1a46a934-3.geGARt",
+    "luotDanhGia": "div.sc-1a46a934-1.dCjKzJ > a",
+    "AvgReview": "div.review-rating__point",
+    "tenShop": "div.sc-71dfba1f-0.kjrAcw > a > span",
+    "luotDanhGiaShop": "div.sub-title",
+    "tilephanhoi": "",
+    "nguoitheodoi": "",
+    "tilevanchuyen": "",
+    "ProductUrl": ".product-image",
+    "StarOfShop": "",
+    "years": "",
+    "lable": "",
+    "reviewBlock": "div.sc-4b1322bd-5.hcsJQG.review-comment",
+    "reviewStars": "div.review-comment__rating img",
+    "reviewContent": "div.review-comment__content",
+    "reviewImages": "div.review-comment__images div.review-comment__image",
+
+}
