@@ -78,11 +78,11 @@ git clone <url>
   ```
   + Kích hoạt môi trường:
     
-    ++ Trong win:
+    + Trong win:
     ```
     .venv\Scripts\activate
     ```
-    ++ Trong macOs/Linux:
+    + Trong macOs/Linux:
     ```
     source.venv/bin/activate
     ```
@@ -95,7 +95,7 @@ git clone <url>
     ```
     pip install -r requirements.txt
     ```
-    
+---   
 ### Đối với Website
   + Font-end (React):
     1. Di chuyển thư mục
@@ -144,7 +144,8 @@ git clone <url>
     ```
     python backend\server.py
     ```
-    
+--- 
+
 ### Đối với Extension
 #### 1. Mở Chrome
 Truy cập chrome://extensions/
@@ -156,7 +157,14 @@ Chọn Load unpacked -> Chọn thư mục extension/ trong dự án.
 
 #### 3. Kiểm tra popup
 
-Click biểu tượng extension → Thử bấm “Phân tích sản phẩm”.
+Click biểu tượng extension -> Thử bấm “Phân tích sản phẩm”.
+
+---
+### Lưu trữ dữ liệu
+
+#### 1. Cài đặt MySQL
+#### 2. Import file `database\productdb.sql` vào MySQL
+#### 3. Tại file `db.py` cập nhật thông tin tài khoản MySQL của bạn
 
 ---
 
