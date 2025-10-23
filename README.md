@@ -77,11 +77,12 @@ git clone <url>
   python -m venv .venv
   ```
   + Kích hoạt môi trường:
-    Trong win:
+    
+    ++ Trong win:
     ```
     .venv\Scripts\activate
     ```
-    Trong macOs/Linux:
+    ++ Trong macOs/Linux:
     ```
     source.venv/bin/activate
     ```
