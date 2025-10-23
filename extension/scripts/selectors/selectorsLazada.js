@@ -12,5 +12,6 @@ export const selectorsLazada = {
         reviewItem: ".mod-reviews>div.item",
         starOfComment: ".container-star.review-star img.star",
         comment: ".item-content-main-content-reviews-item>span",
-        ProductUrl: ".gallery-preview-panel-v2 img"
+        ProductUrl: ".gallery-preview-panel-v2 img",
+        lable: "picture.webpimg-container img.sc-900210d0-0 hFEtiz badge-img"
 };

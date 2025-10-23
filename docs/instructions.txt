@@ -1,4 +1,4 @@
-local server: 5050 (mặc định =5000)
+cdlocal server: 5050 (mặc định =5000)
 local web : 5173
 Sửa các thông tin trong file .env
 Hướng dẫn cài
@@ -13,25 +13,27 @@ Cách 1
             Trong macOs/Linux: source.venv/bin/activate
     - Cài thư viện cần thiết: Mở thư mục dự án
         + Cách 1 :
-                pip install flask flask-cors requests openai python-dotenv mysql-connector-python
+                pip install flask flask-cors requests openai python-dotenv mysql-connector-python playwright google-generativeai
         + Cách 2 :
                 pip install -r requirements.txt
     - Kiểm tra .env : Vào backend/ kiểm tra các biến môi trường
     -Chạy webapp :
         cd webapp
         npm init -y
-        npm install react react-dom axios react-route-dom
+        npm install react react-dom axios react-router-dom
         npm install react-icons recharts
         npm install
         npm run dev
-        + nếu chạy npm rundev bị lỗi thì vào file package.json kiểm tra có :
+        + nếu chạy npm run dev bị lỗi thì vào file package.json kiểm tra có :
             "scripts": {
             "dev": "vite",
             "build": "vite build",
             "lint": "eslint .",
             "preview": "vite preview"
           },
-         -> nếu chưa có thì thêm vào rồi chạy lại lệnh npm run dev
+         -> nếu chưa có thì thêm vào rồi chạy lại lệnh
+         npm install @vitejs/plugin-react --save-dev
+         npm run dev
     -Chạy Backend Flask:
         + Mở thêm Terminal/cmd mới
         + chay lệnh : python backend/server.py

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Lấy dữ liệu từ storage
     chrome.storage.local.get(["history"], (result) => {
-        const history = result.history || [];
+        const history = result.hisftory || [];
 
         if (history.length === 0) {
             historyList.innerHTML = "<p>Chưa có lịch sử phân tích</p>";
@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
         historyList.innerHTML = history.map(data => `
             <div class="history-item">
                 <b>${data.name}</b><br>
-                🏪 ${data.shopName}<br>
-                💰 ${Number(data.price).toLocaleString()} đ<br>
-                🌐 ${data.platform}<br>
+                Tên cửa hàng : ${data.shopName}<br>
+                Tên nền tảng : ${data.platform}<br>
+                Độ tin cậy : ${data.trust_code}<br>
                 <small>${new Date(data.createdAt).toLocaleString()}</small><br>
                 <button class="open-link" data-url=${data.url}>🔗 Xem sản phẩm</button>
             </div>

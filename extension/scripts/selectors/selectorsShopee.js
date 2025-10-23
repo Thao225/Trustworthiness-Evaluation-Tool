@@ -15,5 +15,6 @@ export const selectorsShopee = {
       reviewItem: ".q2b7Oq",
       starOfComment: ".rGdC5O>svg",
       comment: ".YNedDV",
-      ProductUrl: ".UkIsx8:first-child>img"
+      ProductUrl: ".UkIsx8:first-child>img",
+      lable: ".aUEg4L div.official-shop-new-badge"
 };

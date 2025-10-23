@@ -12,9 +12,7 @@ async function getCurrentTab() {
 function displayProduct(data) {
     const resultBox = document.getElementById("result");
     if (!resultBox) return;
-
-    const ai = data.aiResult || {};
-    const trustScore = ai.trust_score || 0;
+    const trustScore = data.trust_score || 0;
     const content = ai.content || "Chưa có phân tích.";
 
     resultBox.innerHTML = `
@@ -93,12 +91,27 @@ export async function analyzeProduct() {
         if (!aiRes.ok) throw new Error("AI API lỗi: " + aiRes.status);
 
         const aiResult = await aiRes.json();
-        const fullData = { ...crawlData, aiResult };
+        const fullData = { ...crawlData,
+                            trust_score: aiResult.trust_score,  // thêm trường tổng quát
+                            content: aiResult.content};
+
+        // --- Gửi dữ liệu sang /save_data ---
+        try {
+            const saveRes = await fetch("http://127.0.0.1:5000/api/extension/save_data", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(fullData)
+            });
+            const saveJson = await saveRes.json();
+            console.log("Kết quả lưu dữ liệu trên server:", saveJson);
+        } catch (err) {
+            console.error("Lỗi khi gửi dữ liệu sang save_data:", err);
+        }
 
         // Hiển thị sản phẩm + thanh trust-bar
         displayProduct(fullData);
 
-        // Lưu vào lịch sử
+        // Lưu vào lịch sử localStorage
         saveHistory(fullData);
 
     } catch (err) {
@@ -106,6 +119,7 @@ export async function analyzeProduct() {
         alert("Lỗi khi gửi dữ liệu AI: " + err.message);
     }
 }
+
 
 // DOM events
 document.addEventListener("DOMContentLoaded", () => {

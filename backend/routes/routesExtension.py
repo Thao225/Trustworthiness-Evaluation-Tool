@@ -1,13 +1,13 @@
 # routes/routesExtension.py
 from flask import Blueprint, request, jsonify
 
-extension = Blueprint("extension_bp", __name__)
+extension_bp = Blueprint("extension", __name__)
 
-@extension.route('/')
+@extension_bp.route('/')
 def index():
     return "ok"
 
-@extension.route('/save_data', methods=['POST'])
+@extension_bp.route('/save_data', methods=['POST'])
 def save_data():
     data = request.get_json()
     if not data:

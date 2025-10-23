@@ -12,5 +12,6 @@ export const selectorsTiki = {
         comment: "div.review-comment__content",
         reviewItem: ".sc-4b1322bd-5.hcsJQG.review-comment>div:last-child",
         starOfComment: ".sc-a236768f-0.fFhahK.review-comment__rating>span>img",
-        ProductUrl: ".sc-6dd31123-1.Skdxr.active:first-child .webpimg-container:first-child img.sc-82b4dcf2-0.ldcZGa"
+        ProductUrl: ".sc-6dd31123-1.Skdxr.active:first-child .webpimg-container:first-child img.sc-82b4dcf2-0.ldcZGa",
+        lable: "img.sc-900210d0-0.hFEtiz.badge-img"
 };

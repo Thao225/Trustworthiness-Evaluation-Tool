@@ -50,14 +50,14 @@ def crawl_by_platform(url: str):
 def crawl_and_process(url):
     """Crawl dữ liệu, chuẩn hóa và gửi sang AI xử lý"""
     data = crawl_by_platform(url)
-    print("✅ Dữ liệu crawl được:")
+    print(" Dữ liệu crawl được:")
     print(data)
 
     data_for_ai = sanitize_for_ai(data)
-    print("⏳ Gửi dữ liệu sang AI xử lý...")
+    print(" Gửi dữ liệu sang AI xử lý...")
 
     result = analyze_product(data_for_ai)
-    print("✅ Kết quả AI:")
+    print(" Kết quả AI:")
     print(result)
 
     return {"data": data, "ai_result": result}
