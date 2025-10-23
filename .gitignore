@@ -4,7 +4,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
+node_modules
+.idea
 # Python env / settings
 
 # Node modules & npm config
