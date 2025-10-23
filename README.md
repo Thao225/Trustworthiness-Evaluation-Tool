@@ -34,6 +34,108 @@ Người dùng có thể sử dụng tiện ích mở rộng (Chrome Extension) 
 ---
 
 ## 📂 Cấu trúc thư mục
+
+### Cấu trúc chung
+```bash
+Reliability-Assessment-Tool/
+│
+├── backend/ # Xử lý logic và API Flask (server backend)
+├── database/ # Cấu trúc và dữ liệu MySQL
+├── docs/ # Tài liệu hướng dẫn và mô tả dự án
+├── extension/ # Mã nguồn Chrome Extension
+├── webapp/ # Giao diện React (Frontend)
+├── node_modules/ # Thư viện NodeJS cài đặt
+│
+├── .venv/ # Môi trường ảo Python
+├── requirements.txt # Thư viện Python cần thiết
+├── setup.bat # Script cài đặt nhanh môi trường
+├── LICENSE
+└── README.md
+```
+
+### Cấu trúc backend
+```bash
+backend/
+│
+├── ai/
+│   └── aiGemini.py                  
+│
+├── app/
+│   └── __init__.py                  
+│
+├── crawlsWeb/                       
+│   ├── selectors/
+│   │   ├── __init__.py
+│   │   ├── selectorsLazada.py
+│   │   ├── selectorsManager.py
+│   │   ├── selectorsTiki.py
+│   │   └── selectorsTiktok.py
+│   │
+│   ├── __init__.py
+│   ├── crawlManager.py              
+│   └── crawlsCommon.py              
+│
+├── routes/                          
+│   ├── __init__.py
+│   ├── routesAi.py                  
+│   ├── routesCrawls.py              
+│   └── routesExtension.py                                 
+│
+├── .env                             
+├── __init__.py
+├── db.py                            
+└── server.py
+```
+
+### Cấu trúc website
+
+```
+webapp/
+│
+├── public/
+│   └── img/                         
+│
+├── src/
+│   ├── api/
+│   │   └── apiCrawl.js              
+│   │
+│   ├── components/                  
+│   │   ├── Header.jsx               
+│   │   ├── History.jsx              
+│   │   ├── LeftColumn.jsx
+│   │   ├── MiddleColumn.jsx
+│   │   ├── ProgressCircle.jsx
+│   │   └── RightColumn.jsx
+│   │
+│   ├── hooks/                            
+│   │   ├── LocalStorage.jsx         
+│   │   └── ProductsContext.jsx      
+│   │
+│   ├── pages/                       
+│   │   ├── HistoryPage.jsx          
+│   │   └── HomePage.jsx             
+│   │
+│   ├── styles/                      
+│   │   ├── Header.css
+│   │   ├── History.css
+│   │   ├── index.css
+│   │   ├── LeftColumn.css
+│   │   ├── MiddleColumn.css
+│   │   ├── ProgressCircle.css
+│   │   └── RightColumn.css
+│   │
+│   ├── App.jsx                      
+│   └── index.jsx                    
+│
+├── eslint.config.js
+├── index.html                       
+├── package.json
+├── package-lock.json
+└── vite.config.js
+
+```
+
+### Cấu trúc extension
 ```bash
 extension/
 │
