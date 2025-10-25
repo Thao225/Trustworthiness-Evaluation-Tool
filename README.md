@@ -341,6 +341,12 @@ Lý do lựa chọn GPL 3.0 License:
 
 ---
 
+## Liên kết sản phẩm trình bày
+
+[Xem chi tiết tại đây](https://www.canva.com/design/DAG2hlVAH2E/yNCk_4OmH1r_eneyntSCUg/edit)
+
+---
+
 ## Nhóm sinh viên thực hiện 
 
 | **STT** | **Họ và tên** | **Mã số sinh viên** | **Vai trò** | **Phương thức liên lạc** |
