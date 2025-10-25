@@ -37,11 +37,15 @@ def crawl_by_platform(url: str):
             except:
                 print("Không tìm thấy tên sản phẩm trong 10s")
 
-        simulate_scroll(page, times=10, delay=1000)
+        simulate_scroll(page, times=20, delay=800)
 
-        # Scroll nhẹ đến phần review
-        page.evaluate("window.scrollBy(0, document.body.scrollHeight / 2)")
-        page.wait_for_timeout(5000)
+        review_block_selector = selectors.get("reviewBlock")
+        if review_block_selector:
+            try:
+                print("Đang chờ phần review hiển thị...")
+                page.wait_for_selector(review_block_selector, timeout=10000)
+            except:
+                print("Không tìm thấy phần review trong 10s.")
 
         data = {
             "url": url,
@@ -72,8 +76,10 @@ def crawl_by_platform(url: str):
                 print(f"{k}: {len(v)} review(s)")
                 for i, r in enumerate(v, 1):
                     print(f"  Review {i}: stars={r['stars']}, comment={r['comment']}, img={r['img']}")
+
         browser.close()
         return data
+
 
 
 def crawl_and_process(url):

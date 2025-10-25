@@ -6,14 +6,24 @@ import "../styles/RightColumn.css";
 export default function RightColumn() {
   const { currentProduct } = useProductsContext();
 
-  if (!currentProduct || !currentProduct.aiResult) {
-    return null;
+  if (!currentProduct) {
+    return (
+      <aside className="right-col">
+        <div className="card dispute">
+          <div className="header">
+            <p>Kết quả phân tích</p>
+          </div>
+          <div className="analysis">
+            <p>Chưa có sản phẩm nào để phân tích.</p>
+          </div>
+        </div>
+      </aside>
+    );
   }
 
-  const { aiResult } = currentProduct;
+  const aiResult = currentProduct.aiResult;
   const trustScore = aiResult?.trust_score || 0;
-  const notRecommended = 100 - trustScore;
-  const content = aiResult?.content || "Chưa có phân tích.";
+  const content = aiResult?.content || "Chưa có phân tích từ AI.";
 
   return (
     <aside className="right-col">
@@ -32,7 +42,7 @@ export default function RightColumn() {
       </div>
       <div className="card suggestion">
         <strong>Đề nghị</strong>
-        <p> {content}</p>
+        <p>{content}</p>
       </div>
     </aside>
   );

@@ -1,47 +1,54 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { getHistory, saveToHistory, clearHistory } from "./LocalStorage.jsx";
 
+const STORAGE_KEY = "crawl_history";
 const ProductsContext = createContext();
 
 export function ProductsProvider({ children }) {
   const [history, setHistory] = useState([]);
   const [currentProduct, setCurrentProduct] = useState(null);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // Load từ localStorage khi load trang
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("crawl_history")) || [];
-    setHistory(stored);
+    setHistory(getHistory());
   }, []);
 
   const addToHistory = (product, aiResult) => {
     if (!product) return;
-
-    const exists = history.find(item => item.url === product.url);
-    if (exists) {
-      // URL đã có, chỉ update currentProduct
-      setCurrentProduct(exists);
-      return;
-    }
-
     const newItem = { ...product, aiResult };
-    const newHistory = [newItem, ...history];
-    setHistory(newHistory);
+    saveToHistory(newItem);
+    setHistory(getHistory());
     setCurrentProduct(newItem);
-    localStorage.setItem("crawl_history", JSON.stringify(newHistory));
   };
 
   const clearAll = () => {
-    localStorage.removeItem("crawl_history");
+    clearHistory();
     setHistory([]);
     setCurrentProduct(null);
+    setStatusMessage("");
+    setLoading(false);
+  };
+
+  const removeItem = (index) => {
+    const newHistory = history.filter((_, i) => i !== index);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newHistory)); // dùng đúng key
+    setHistory(newHistory);
   };
 
   return (
     <ProductsContext.Provider
       value={{
         history,
-        currentProduct,
         addToHistory,
         clearAll,
+        removeItem,
+        currentProduct,
+        setCurrentProduct,
+        loading,
+        setLoading,
+        statusMessage,
+        setStatusMessage,
       }}
     >
       {children}

@@ -106,3 +106,7 @@
   background: #218b7e;
   transform: translateY(-1px);
 }
+.logo {
+  width: 40px;
+  height: auto;
+}

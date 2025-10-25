@@ -1,6 +1,3 @@
-
-import React, { createContext, useContext, useState, useEffect } from "react";
-
 const STORAGE_KEY = "crawl_history";
 
 export function getHistory() {
@@ -10,51 +7,16 @@ export function getHistory() {
 
 export function saveToHistory(item) {
   const current = getHistory();
-  current.unshift(item); // Thêm lên đầu
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+  const exists = current.find((p) => p.url === item.url);
+
+  if (exists) {
+    return;
+  } else {
+    current.unshift(item);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+  }
 }
 
 export function clearHistory() {
   localStorage.removeItem(STORAGE_KEY);
 }
-
-const ProductsContext = createContext();
-
-export function ProductsProvider({ children }) {
-  const [history, setHistory] = useState([]);
-  const [currentProduct, setCurrentProduct] = useState(null);
-
-  useEffect(() => {
-    setHistory(getHistory());
-  }, []);
-
-  // Thêm sản phẩm mới vào lịch sử và cập nhật sản phẩm hiện tại
-  const addToHistory = (product) => {
-    if (!product) return;
-    saveToHistory(product);
-    setHistory(getHistory());
-    setCurrentProduct(product);
-  };
-
-  // Xóa toàn bộ lịch sử
-  const clearAll = () => {
-    clearHistory();
-    setHistory([]);
-    setCurrentProduct(null);
-  };
-
-  return (
-    <ProductsContext.Provider
-      value={{
-        history,
-        addToHistory,
-        clearAll,
-        currentProduct,
-      }}
-    >
-      {children}
-    </ProductsContext.Provider>
-  );
-}
-
-export const useProductsContext = () => useContext(ProductsContext);

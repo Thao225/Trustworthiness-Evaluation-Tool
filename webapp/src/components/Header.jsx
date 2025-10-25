@@ -7,9 +7,7 @@ import { crawlAndAnalyze, cancelCrawl } from "../api/apiCrawl";
 
 export default function Header() {
   const [inputValue, setInputValue] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [statusMessage, setStatusMessage] = useState("");
-  const { addToHistory } = useProductsContext();
+  const { addToHistory, setStatusMessage, setLoading, loading } = useProductsContext();
   const navigate = useNavigate();
 
   // Giữ URL khi reload
@@ -36,13 +34,13 @@ export default function Header() {
 
   const handleNavigate = (path) => {
     if (loading) {
-      setStatusMessage("Đang phân tích. Bấm 'Hủy' trước khi rời trang.");
+      setStatusMessage("Đang phân tích. Bấm 'Hủy' trước khi tải trang.");
       return;
     }
     navigate(path);
   };
 
-  //Gửi yêu cầu phân tích
+  //yêu cầu phân tích
   const handleClick = async () => {
     if (!inputValue.trim()) {
       setStatusMessage("Vui lòng nhập URL!");
@@ -50,7 +48,7 @@ export default function Header() {
     }
 
     setLoading(true);
-    setStatusMessage("Đang phân tích dữ liệu...");
+    setStatusMessage("Đang phân tích sản phẩm...");
     try {
       const stored = JSON.parse(localStorage.getItem("crawl_history")) || [];
       const existing = stored.find((item) => item.url === inputValue);
@@ -70,7 +68,7 @@ export default function Header() {
           addToHistory(res.data, res.ai_result);
           setStatusMessage("Phân tích thành công!");
         } else {
-          setStatusMessage(" Phân tích thất bại!");
+          setStatusMessage("Phân tích thất bại!");
         }
       }
     } catch (error) {
@@ -94,9 +92,10 @@ export default function Header() {
     <header className="header">
       <div className="header-left">
         <div className="back-btn" onClick={() => handleNavigate("/")}>
-          <FaHome size={20} />
+          <img src="/img/logo_Not.png" alt="logo" className="logo"/>
         </div>
       </div>
+
       <div className="header-center">
         <input
           type="text"
@@ -106,27 +105,15 @@ export default function Header() {
           disabled={loading}
         />
         <div className="button-group">
-          <button
-            onClick={handleClick}
-            className="analyze-btn"
-            disabled={loading}
-          >
+          <button onClick={handleClick} className="analyze-btn" disabled={loading}>
             {loading ? "Đang phân tích..." : "Phân tích"}
           </button>
-          <button
-            onClick={handleCancel}
-            className="cancel-btn"
-            disabled={!loading}
-          >
+          <button onClick={handleCancel} className="cancel-btn" disabled={!loading}>
             <FaTimesCircle /> Hủy
           </button>
         </div>
-        {statusMessage && (
-          <div className="status-message">
-            {statusMessage}
-          </div>
-        )}
       </div>
+
       <div className="header-right">
         <div className="nav card">
           <button onClick={() => handleNavigate("/")}>

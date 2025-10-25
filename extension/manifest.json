@@ -9,7 +9,8 @@
     "storage"
   ],
   "host_permissions": [
-    "http://127.0.0.1/*"
+      "http://127.0.0.1/*",
+    "http://localhost/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -34,4 +35,5 @@
     }
   ],
   "options_page": "history/history.html"
+
 }

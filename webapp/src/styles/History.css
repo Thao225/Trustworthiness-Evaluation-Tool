@@ -13,22 +13,21 @@
 }
 
 .history-item img {
-  width: 20%;      /* chiếm 20% chiều rộng card */
-  height: auto;    /* chiều cao tự điều chỉnh */
-  object-fit: contain; /* giữ toàn bộ ảnh, không cắt */
+  width: 20%;
+  height: auto;
+  object-fit: contain;
 }
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* khoảng cách giữa các history-item */
-  overflow-y: auto; /* scroll nếu nhiều item */
-  max-height: 400px; /* giới hạn chiều cao khung history */
-  padding-right: 8px; /* tránh tràn scrollbar */
+  gap: 16px;
+  max-height: none;
+  padding-right: 8px;
 }
 
 .history-item {
   display: flex;
-  gap: 12px; /* khoảng cách giữa ảnh và phần info */
+  gap: 12px;
   padding: 12px;
   border-radius: 8px;
   background: var(--card);
@@ -46,4 +45,43 @@ background: var(--accent);
   border-radius: 20px;
   padding: 8px 16px;
   cursor: pointer;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.info {
+  flex: 1;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.clear-btn {
+  background-color: #299f93;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background-color: #248a81;
 }

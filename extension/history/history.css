@@ -71,11 +71,11 @@ button:hover {
   padding: 8px;
   margin-bottom: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #0078d7;
+  border-left: 4px solid  #299f93;
 }
 
 .history-item b {
-  color: #0078d7;
+  color: #299f93;
 }
 
 .footer {
@@ -119,7 +119,6 @@ button:hover {
     transition: width 0.5s ease;
 }*/
 
-/**/
 .trust-score-container {
     margin-top: 15px;
     font-size: 14px;
@@ -153,7 +152,6 @@ button:hover {
     font-size: 12px;
 }
 
-/**/
 .item {
   margin-bottom: 15px;
   position: relative;
@@ -172,7 +170,4 @@ input {
   margin-top: 5px;
   font-size: 14px;
   user-select: none;
-}
-.open-link:hover {
-    color: #0c47a1; /* xanh đậm hơn khi hover */
 }

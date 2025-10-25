@@ -1,10 +1,8 @@
 
-
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
 }
 
 .section-header h3 {
@@ -29,6 +27,7 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 16px;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .product-img {
@@ -47,10 +46,10 @@
   line-height: 1.5;
 }
 
-.product-name > div{
-    font-size: 13px;
-    font-weight: 400;
-    color: #00b894;
+.product-name > div {
+  font-size: 13px;
+  font-weight: 400;
+  color: #00b894;
 }
 
 
@@ -61,6 +60,7 @@
   column-gap: 30px;
   border-top: 1px solid #eee;
   padding-top: 12px;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .info-item {
@@ -79,17 +79,103 @@
   margin-top: 2px;
 }
 
+.status-message {
+  text-align: center;
+  color: #007bff;
+  font-weight: 500;
+  margin: 10px 0;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.card h3 {
+  color: #00b894;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.instruction-list {
+  list-style-type: decimal;
+  margin-left: 24px;
+  font-size: 15px;
+}
+
+.instruction-list li {
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.instruction-list li:hover {
+  color: #00b894;
+}
+
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out forwards;
+}
+
+.loading-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.loading-gif {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 
 @media (max-width: 768px) {
   .info-grid {
     grid-template-columns: 1fr;
   }
+
   .product-top {
     flex-direction: column;
     align-items: flex-start;
   }
+
   .product-img {
     width: 120px;
     height: 120px;
+  }
+
+  .instruction-card {
+    padding: 18px;
   }
 }

@@ -15,9 +15,8 @@ selectorsLazada = {
     "StarOfShop": "",
     "years": "",
     "lable": "picture.webpimg-container img.sc-900210d0-0.hFEtiz.badge-img",
-    "reviewImages": "div.pdp-mod-review-main .mod-reviews .item .item-content .item-content-main .item-content-main-imgs .img-wrapper .img-item",
-    "reviewContent": "div.item-content-main-content-reviews-item",
-    "reviewBlock": ".mod-reviews>div.item",
+    "reviewImages": ".item-content-main-imgs .img-item",
+    "reviewBlock": "div.mod-reviews > div.item",
     "reviewStars": ".container-star.review-star img.star",
-    "reviewContent": ".item-content-main-content-reviews-item>span",
+    "reviewContent": ".item-content-main-content-reviews-item span:not(.review-attribute)",
 }

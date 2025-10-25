@@ -49,7 +49,11 @@ function displayProduct(data) {
 // Phân tích sản phẩm
 export async function analyzeProduct() {
     const resultBox = document.getElementById("result");
-    resultBox.innerHTML = `<div class="placeholder"><p class="decs">Đang phân tích dữ liệu...</p></div>`;
+    resultBox.innerHTML = `
+            <div className="loading-section">
+                <img src="/img/loading.gif" alt="Loading..." className="loading-gif"/>
+            </div>
+        `;
 
     const tab = await getCurrentTab();
     if (!tab) return alert("Không lấy được tab hiện tại!");
@@ -134,6 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (webBtn) webBtn.addEventListener("click", () => {
-        chrome.tabs.create({ url: chrome.runtime.getURL("webapp/index.html") });
+        chrome.tabs.create({ url: "http://localhost:5180" });
     });
 });
